@@ -4,7 +4,7 @@ A mobile Japanese pixel-art sleep-habit game. Follow a pink-pajama protagonist t
 
 The five questions follow a left-to-right room route: caffeine at the table, TV at the sofa, bedtime SNS/gaming, lighting, and bedroom temperature. The character uses the foreground aisle and climbs into bed only after the final answer. Choices animate the character sipping a drink, using a phone, dimming the room, adjusting a remote, and walking to the sofa to watch TV. The clock advances gradually for phone and TV choices; its times are illustrative game timing, not clinical estimates.
 
-Each supportive choice adds 20 recovery HP immediately; every other choice adds exactly 0 and displays 回復なし. The total is derived from recorded answers; all ending animations leave that total unchanged. The result lists every applicable suggestion, with a congratulatory message when all five choices earn points. Answers stay in memory for the current playthrough and are not sent to a server.
+Each supportive choice contributes 20 recovery HP; every other choice contributes 0. During all five questions, the HP gauge stays hidden with a question mark, with no per-answer score or correctness sound. After entering bed, the gauge and counter animate from 0 to the final total, with a chime at each 20-point milestone. The result lists every applicable suggestion, with congratulations for 100 HP. Scores remain in memory and are not sent to a server.
 
 Question and advice wording is adapted from Masashi Yanagisawa interviews:
 - [Japan Hotel Association, HOTEL REVIEW 753](https://www.j-hotel.or.jp/hotel-review/feature/hr753-01/)
@@ -30,7 +30,7 @@ Serve this directory with any static HTTP server, such as `python3 -m http.serve
 
 ## Sound
 
-Sound begins on the first answer gesture and can be muted with the 音あり / 音なし button. Original Web Audio background music slows and softens as the game progresses. Correct choices add 20 HP and play a recovery chime; wrong choices add 0 HP and play only a soft descending cue, without an error text overlay. There is no spoken narration or logo ending. After the short score summary, Yanagisawa’s photograph and the matching advice appear directly.
+Sound begins on a user gesture and can be toggled with the sound button. Original Web Audio background music softens as the game progresses. Recovery chimes play only during the final score reveal. No per-answer correctness cues or spoken narration. Yanagisawa’s photograph and matching advice follow the reveal.
 
 ## Validation
 
