@@ -14,3 +14,5 @@ header{height:88px;padding:10px 16px;background:#f3ecdf;border-bottom:4px solid 
 
 /* The score reveal follows the animation counter without CSS lag. */
 .meter i{transition:none}
+
+#question,.final-comment p{white-space:pre-line}.final-comment{margin-top:20px}.final-comment h3{font-size:16px}

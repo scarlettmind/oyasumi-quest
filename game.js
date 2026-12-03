@@ -5,17 +5,123 @@ rooms.src='room.png';hero.src='pink-hero.png';actions.src='hero-actions.png';
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HOTEL='https://www.j-hotel.or.jp/hotel-review/feature/hr753-01/',NEUTRAL='https://www.neutralworks.jp/journal/20221118people/';
 const questions=[
- {id:'coffee',x:130,label:'テーブルの飲み物',topic:'寝る前のカフェイン',title:'寝る前の一杯。いつものあなたは？',desc:'テーブルでひと休み。飲み物を選ぼう。',answers:[{label:'カフェイン入りのコーヒー',points:0,action:'カップを持ち上げて、ひと口。'},{label:'カフェインのない飲み物',points:20,action:'今夜はカフェインのない一杯に。'}],tipTitle:'寝る前のカフェインを見直そう。',tip:'就寝前は、カフェインの入っていない飲み物を選んでみましょう。',source:HOTEL},
- {id:'phone',x:535,label:'ベッドのそば',topic:'寝る前のSNS・ゲーム',title:'寝る時間になっても、SNSやゲームを続ける？',desc:'通知が届いた。いつもの自分なら？',answers:[{label:'つい反応して続ける',points:0,action:'画面が光る。スクロールしているうちに、30分…。'},{label:'ここで終える',points:20,action:'画面を消して、スマホを置いた。'}],tipTitle:'寝る前のSNS・ゲームに区切りを。',tip:'終える時刻を決めて、眠る時間を残しましょう。',source:HOTEL},
- {id:'light',x:647,label:'部屋の明かり',topic:'寝る前の照明',title:'寝る前に過ごす部屋の明かりは？',desc:'寝室だけでなく、寝る前にいる部屋も。',answers:[{label:'昼間と同じくらい明るい',points:0,action:'明かりはそのまま。部屋はまだ明るい。'},{label:'明るさを落としている',points:20,action:'明るさを落とす。部屋が、やさしい夜の色に。'}],tipTitle:'寝る前から、明かりを控えめに。',tip:'寝室だけでなく、寝る前に過ごす部屋の照明も見直しましょう。',source:HOTEL},
- {id:'temperature',x:590,label:'寝室の温度',topic:'夜中の暑さ・寒さ',title:'夜中に暑さ・寒さが気になる部屋。どうしている？',desc:'今夜の空調や寝具は、どうしよう。',answers:[{label:'気になるけれど、そのまま',points:0,action:'室温はそのまま。少し落ち着かない…。'},{label:'朝まで快適になるよう調整する',points:20,action:'空調と寝具を調整。朝まで快適な部屋に。'}],tipTitle:'暑さ・寒さを我慢しない寝室に。',tip:'寝具と空調を調整して、自分にとって快適な室温を朝まで保ちましょう。',source:NEUTRAL},
- {id:'tv',x:388,label:'テレビの前',topic:'睡眠時間の確保',title:'明日は早起き。続きを見ると夜更かしになっちゃうけど…',desc:'どうする？',answers:[{label:'がんばって観る',points:0,action:'ソファに座って、もう一話。45分が過ぎていく…。'},{label:'続きは明日にする',points:20,action:'テレビを消した。続きは、明日の楽しみに。'}],tipTitle:'睡眠時間を、後回しにしない。',tip:'続きを見るために眠る時間を削らず、自分に必要な睡眠時間を確保しましょう。',source:NEUTRAL}
+ {
+  "id": "meal",
+  "x": 125,
+  "label": "夕食のテーブル",
+  "topic": "夕食は寝る何時間前までにとる？",
+  "title": "夕食は寝る何時間前までにとる？",
+  "desc": "いつもの夕食の時間を選ぼう。",
+  "answers": [
+   {
+    "label": "寝る直前～2時間前",
+    "points": 0,
+    "action": "寝る前の夕食。いただきます！"
+   },
+   {
+    "label": "寝る3時間～4時間前",
+    "points": 20,
+    "action": "早めの夕食。いただきます！"
+   }
+  ],
+  "tipTitle": "眠るまでの間に、食べたものをしっかり消化させましょう。",
+  "tip": "実はよく噛んで食べることも睡眠には大事なんです。",
+  "source": "https://www.pokemonsleep.net/science/aticles01/#article02"
+ },
+ {
+  "id": "coffee",
+  "x": 175,
+  "label": "食後の飲み物",
+  "topic": "寝る前の一杯。どっちを飲む？",
+  "title": "寝る前の一杯。どっちを飲む？",
+  "desc": "テーブルでひと休み。飲み物を選ぼう。",
+  "answers": [
+   {
+    "label": "カフェイン入りのコーヒー",
+    "points": 0,
+    "action": "カップを持ち上げて、ひと口。"
+   },
+   {
+    "label": "カフェインのない飲み物",
+    "points": 20,
+    "action": "今夜はカフェインのない一杯に。"
+   }
+  ],
+  "tipTitle": "寝る前のカフェインを見直そう。",
+  "tip": "就寝前はカフェインを含む飲み物を控えて、眠りを妨げる要因を減らしましょう。",
+  "source": "https://www.j-hotel.or.jp/hotel-review/feature/hr753-01/"
+ },
+ {
+  "id": "light",
+  "x": 330,
+  "label": "部屋の明かり",
+  "topic": "寝る前に過ごす部屋の明かりは？",
+  "title": "寝る前に過ごす部屋の明かりは？",
+  "desc": "寝室だけでなく、寝る前にいる部屋も。",
+  "answers": [
+   {
+    "label": "昼間と同じくらいの明るさ",
+    "points": 0,
+    "action": "明かりはそのまま。部屋はまだ明るい。"
+   },
+   {
+    "label": "少し暗めの落ち着いた明るさ",
+    "points": 20,
+    "action": "明るさを落とす。部屋が、やさしい夜の色に。"
+   }
+  ],
+  "tipTitle": "寝る前から、部屋の明るさを少し落としましょう。",
+  "tip": "寝室だけでなく、夕方以降は明るすぎる照明を避けて、眠る準備をしていきましょう。",
+  "source": "https://www.j-hotel.or.jp/hotel-review/feature/hr753-01/"
+ },
+ {
+  "id": "phone",
+  "x": 440,
+  "label": "ベッドのそば",
+  "topic": "寝る時間になったけど、スマホやゲームをもう少し続けたい。どうする？",
+  "title": "寝る時間になったけど、スマホやゲームをもう少し続けたい。どうする？",
+  "desc": "通知が届いた。いつもの自分なら？",
+  "answers": [
+   {
+    "label": "時間を気にせず続ける",
+    "points": 0,
+    "action": "画面が光る。スクロールしているうちに、30分…。"
+   },
+   {
+    "label": "時間を決めて切り上げる",
+    "points": 20,
+    "action": "画面を消して、スマホを置いた。"
+   }
+  ],
+  "tipTitle": "寝る前のスマホやゲームは早めに切り上げよう。",
+  "tip": " つい夜更かしして睡眠時間を削らないよう、寝る時間を確保することを心がけましょう。",
+  "source": "https://www.j-hotel.or.jp/hotel-review/feature/hr753-01/"
+ },
+ {
+  "id": "temperature",
+  "x": 555,
+  "label": "寝室の温度",
+  "topic": "夜中に暑さ・寒さが気になる季節。\n部屋の温度はどうする？",
+  "title": "夜中に暑さ・寒さが気になる季節。\n部屋の温度はどうする？",
+  "desc": "今夜の空調や寝具は、どうしよう。",
+  "answers": [
+   {
+    "label": "気になるけれど、そのまま寝る",
+    "points": 0,
+    "action": "室温はそのまま。少し落ち着かない…。"
+   },
+   {
+    "label": "朝まで快適になるよう空調を調整する",
+    "points": 20,
+    "action": "空調と寝具を調整。朝まで快適な部屋に。"
+   }
+  ],
+  "tipTitle": "暑さ・寒さを我慢しない寝室に。",
+  "tip": "寝具と空調を調整して、自分にとって快適な室温を朝まで保ちましょう。",
+  "source": "https://www.neutralworks.jp/journal/20221118people/"
+ }
 ];
-// Visit the furniture from left to right; walk in the clear aisle in front of it.
-const routeOrder=['coffee','tv','phone','light','temperature'];
-const stops={coffee:150,tv:280,phone:420,light:490,temperature:555};
-questions.sort((a,b)=>routeOrder.indexOf(a.id)-routeOrder.indexOf(b.id));
-questions.forEach(q=>q.x=stops[q.id]);
+const finalComment="睡眠は原則として、「減点法」です。\n 「よく眠るために何をしよう？」と考えるだけでなく、「睡眠を邪魔しているものはないかな？」と振り返ってみてください。\n 寝る前の過ごし方や寝室の環境など、意外と身近なところに見直せるポイントがあります。まずは今日から、一つ変えてみることから始めてみましょう。";
 let W=360,H=310,last=0,ready=false,state;
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 function resize(){const r=canvas.getBoundingClientRect();H=Math.max(170,Math.round(r.height*W/r.width));canvas.width=W;canvas.height=H;ctx.imageSmoothingEnabled=false;}
@@ -24,7 +130,7 @@ function closeDialog(){if($('overlay').open)$('overlay').close();state.paused=fa
 function reset(){
  if($('overlay').open)$('overlay').close();
  Sound.reset();
- state={mode:'enter',step:0,hp:0,revealedHP:0,recoveryChimes:0,answers:[],playerX:55,playerY:370,targetX:150,camera:0,timer:0,anim:0,paused:false,dim:0,dimTarget:0,done:false,activeAction:null,minutes:1320,tvOn:false,temperatureSet:false,facing:1,moving:true};
+ state={mode:'enter',step:0,hp:0,revealedHP:0,recoveryChimes:0,answers:[],playerX:55,playerY:370,targetX:125,camera:0,timer:0,anim:0,paused:false,dim:0,dimTarget:0,done:false,activeAction:null,minutes:1320,tvOn:false,temperatureSet:false,facing:1,moving:true};
  $('effect').textContent='';$('time-passed').textContent='';$('clock').textContent='22:00';$('phase').textContent='おかえり';$('scene-label').textContent='あなたの部屋';$('caption').textContent='おかえりなさい。今日は、どんな夜にする？';$('question-label').textContent='今夜の冒険';$('question').textContent='まずは、お部屋へ。';$('description').textContent='５つの質問に答えると、最後に回復HPがわかります。';$('choices').innerHTML='<div class="waiting">お部屋に入っています…</div>';$('honesty').textContent='いい答えより、いつもの答えを。';hud();
 }
 function hud(){
@@ -49,7 +155,7 @@ function answer(index){
  if(q.id==='light')state.dimTarget=index===1?.58:0;if(q.id==='temperature')state.temperatureSet=index===1;if(q.id==='tv')state.tvOn=index===0;
  $('caption').textContent=a.action;$('honesty').textContent='回復HPは、５問のあとに発表。';document.querySelectorAll('[data-answer]').forEach(b=>{b.disabled=true;b.classList.toggle('selected',Number(b.dataset.answer)===index);});hud();return snapshot();
 }
-function actionDuration(){return state.activeAction?.id==='tv'&&state.activeAction.index===0?4.8:state.activeAction?.id==='phone'&&state.activeAction.index===0?4:2.8;}
+function actionDuration(){if(state.activeAction?.id==='meal')return 5.4;return state.activeAction?.id==='tv'&&state.activeAction.index===0?4.8:state.activeAction?.id==='phone'&&state.activeAction.index===0?4:2.8;}
 function next(){
  state.minutes=Math.round(state.minutes)+5;state.step++;state.activeAction=null;state.timer=0;$('effect').textContent='';$('time-passed').textContent='';state.moving=true;
  if(state.step>=questions.length){state.mode='finishwalk';state.targetX=535;state.tvOn=false;$('choices').innerHTML='<div class="waiting">ベッドへ…</div>';$('caption').textContent='そろそろ、おやすみなさい。';}
@@ -67,7 +173,7 @@ function finish(){
 }
 function showResult(){
  const tips=state.answers.filter(a=>a.points===0),perfect=tips.length===0;
- openDialog(`<div class="dialog-banner">柳沢先生と振り返ろう</div><img class="portrait" src="yanagisawa.jpg" alt="柳沢正史氏の写真"><div class="dialog-body"><p class="photo-credit">写真：筑波大学 IIIS</p><h2 id="dialog-title">${perfect?'よい睡眠習慣を選べましたね。':'今夜から、できることをひとつ。'}</h2><p class="authored-note">ゲーム用メッセージ（ご本人の発言ではありません）</p><div class="result-score">${state.hp}<span> / 100 回復HP</span></div><p>${perfect?'５つすべてで、睡眠を大切にする選択ができました。この調子で続けていきましょう。':'心地よく眠るために、今夜から試してみましょう。'}</p>${tips.length?`<ol class="advice-list">${tips.map(a=>`<li><h3>${a.tipTitle}</h3><p>${a.tip}</p></li>`).join('')}</ol>`:''}<button id="again">もう一度あそぶ</button><button id="share" class="secondary">結果をコピー</button><button id="close-result" class="text-button">部屋に戻る</button><p id="copy-note" class="share-note" aria-live="polite"></p><small>回復HPは、睡眠習慣を振り返るためのゲーム内スコアです。実際の睡眠の質や回復量を示すものではありません。<br>質問・助言は公開インタビューをもとにした改編です。柳沢氏ご本人・所属機関の監修や推薦ではありません。</small><details class="sources"><summary>参考にしたインタビュー</summary><p><a href="${HOTEL}" target="_blank" rel="noopener">日本ホテル協会 HOTEL REVIEW 753</a><br><a href="${NEUTRAL}" target="_blank" rel="noopener">NEUTRALWORKS. 柳沢正史インタビュー</a></p></details></div>`);
+ openDialog(`<div class="dialog-banner">柳沢先生と振り返ろう</div><img class="portrait" src="yanagisawa.jpg" alt="柳沢正史氏の写真"><div class="dialog-body"><p class="photo-credit">写真：筑波大学 IIIS</p><h2 id="dialog-title">${perfect?'よい睡眠習慣を選べましたね。':'今夜から、できることをひとつ。'}</h2><p class="authored-note">ゲーム用メッセージ（ご本人の発言ではありません）</p><div class="result-score">${state.hp}<span> / 100 回復HP</span></div><p>${perfect?'５つすべてで、睡眠を大切にする選択ができました。この調子で続けていきましょう。':'心地よく眠るために、今夜から試してみましょう。'}</p>${tips.length?`<ol class="advice-list">${tips.map(a=>`<li><h3>${a.tipTitle}</h3><p>${a.tip}</p></li>`).join('')}</ol>`:''}<div class="result-tip final-comment"><h3>睡眠を振り返るヒント</h3><p>${finalComment}</p></div><button id="again">もう一度あそぶ</button><button id="share" class="secondary">結果をコピー</button><button id="close-result" class="text-button">部屋に戻る</button><p id="copy-note" class="share-note" aria-live="polite"></p><small>回復HPは、睡眠習慣を振り返るためのゲーム内スコアです。実際の睡眠の質や回復量を示すものではありません。<br>質問・助言は公開インタビューをもとにした改編です。柳沢氏ご本人・所属機関の監修や推薦ではありません。</small><details class="sources"><summary>参考にしたインタビュー</summary><p><a href="https://www.pokemonsleep.net/science/aticles01/#article02" target="_blank" rel="noopener">Pokémon Sleep 睡眠の研究</a><br><a href="${HOTEL}" target="_blank" rel="noopener">日本ホテル協会 HOTEL REVIEW 753</a><br><a href="${NEUTRAL}" target="_blank" rel="noopener">NEUTRALWORKS. 柳沢正史インタビュー</a></p></details></div>`);
  $('again').onclick=reset;$('close-result').onclick=closeDialog;$('share').onclick=async()=>{const text=`おやすみクエスト：今回の回復HP ${state.hp}/100。５つの睡眠習慣を振り返りました。ゲーム内スコアです。\nhttps://scarlettmind.github.io/oyasumi-quest/`;try{await navigator.clipboard.writeText(text);$('copy-note').textContent='コピーしました。';}catch{$('copy-note').textContent=text;}};
 }
 function openDialog(html){state.paused=true;$('dialog-content').innerHTML=html;if(!$('overlay').open)$('overlay').showModal();$('overlay').scrollTop=0;}
@@ -107,10 +213,32 @@ function sprite(pose,x,bottom,flip=false,height=79){
  if(pose===5){ctx.beginPath();ctx.moveTo(60,0);ctx.lineTo(482,0);ctx.lineTo(482,247);ctx.lineTo(0,247);ctx.lineTo(0,75);ctx.lineTo(60,75);ctx.closePath();ctx.clip();}
  ctx.drawImage(image,...rect,0,0,rect[2],rect[3]);ctx.restore();
 }
+function drawMeal(x,bottom,t){
+ const eating=t>.65&&t<4.5, pulse=reducedMotion?0:Math.sin(t*15);
+ // Lean the pink-pajama character backward and lift the bowl toward the ceiling.
+ ctx.save();ctx.translate(x,bottom);ctx.rotate(eating?-.48+ pulse*.035:0);sprite(1,0,0,false,79);ctx.restore();
+ const bx=x+(eating?-9:23),by=bottom-(eating?88:48);
+ ctx.fillStyle='#35233c';ctx.fillRect(bx-20,by-3,40,8);ctx.fillRect(bx-16,by+5,32,12);ctx.fillRect(bx-10,by+17,20,5);
+ ctx.fillStyle='#f8dfcf';ctx.fillRect(bx-17,by,34,7);ctx.fillStyle='#dc91aa';ctx.fillRect(bx-14,by+7,28,8);ctx.fillStyle='#fff3dc';ctx.fillRect(bx-12,by-5,24,6);ctx.fillRect(bx-7,by-9,14,5);
+ ctx.fillStyle='#ffd0ad';ctx.fillRect(bx+15,by+5,7,9);
+ ctx.fillStyle='#c99862';ctx.fillRect(bx+9,by-20,3,25);ctx.fillRect(bx+15,by-23,3,26);
+ if(eating&&!reducedMotion){
+  for(let i=0;i<24;i++){
+   const age=((t-.65)*1.35+i/24)%1,velocity=(i%7-3)*19;
+   const rx=bx+velocity*age,ry=by-7-115*age+125*age*age;
+   ctx.save();ctx.translate(Math.round(rx),Math.round(ry));ctx.rotate(age*7+i);ctx.fillStyle=i%3?'#fff5df':'#ead9b8';ctx.fillRect(-2,-3,3,6);ctx.restore();
+  }
+ }
+ ctx.fillStyle='#ffe8b5';ctx.font='bold 15px "DotGothic16",sans-serif';ctx.textAlign='center';ctx.fillText(eating?'もぐもぐ！':'いただきます！',x,bottom-132);ctx.textAlign='left';
+}
 function draw(){
  ctx.clearRect(0,0,W,H);ctx.fillStyle='#302946';ctx.fillRect(0,0,W,H);if(!ready)return;
  const top=H-400,floor=top+state.playerY,cam=state.camera,px=state.playerX-cam;ctx.drawImage(rooms,0,0,rooms.naturalWidth,rooms.naturalHeight*.88,-cam,top,720,422);
  const a=state.activeAction,t=state.timer;
+ // A stitched name label on the bed foot, moving with the room camera.
+ ctx.fillStyle='#f3ecdf';ctx.fillRect(501-cam,top+309,99,21);ctx.fillStyle='#303b53';ctx.font='italic bold 16px Georgia,serif';ctx.textAlign='center';ctx.fillText('airweave',550-cam,top+325);ctx.textAlign='left';
+ if(state.step===0){ctx.fillStyle='#39293d';ctx.fillRect(70-cam,top+322,97,8);ctx.fillRect(78-cam,top+330,8,43);ctx.fillRect(151-cam,top+330,8,43);ctx.fillStyle='#b07d66';ctx.fillRect(70-cam,top+318,97,6);ctx.fillStyle='#f7ebd3';ctx.fillRect(86-cam,top+309,24,9);ctx.fillStyle='#e8a2b6';ctx.fillRect(89-cam,top+314,18,6);ctx.fillStyle='#f5edcf';ctx.fillRect(126-cam,top+311,27,5);ctx.fillStyle='#b4784e';ctx.fillRect(131-cam,top+308,17,5);}
+
  if(state.tvOn){ctx.fillStyle='#abc5ec';ctx.fillRect(390-cam,top+269,32,21);ctx.fillStyle='#657eaf';ctx.fillRect(390-cam,top+279+Math.sin(state.anim*2)*3,32,7);ctx.fillStyle='rgba(158,186,244,.10)';ctx.fillRect(240-cam,top+265,185,62);}
  let pose='stand',bottom=floor,flip=state.facing<0,height=79;const walking=state.moving;
  if(walking){pose=Math.floor(state.anim*7)%2?'walk':'stand';if(!reducedMotion)bottom+=Math.sin(state.anim*14)*1.3;}
@@ -119,7 +247,7 @@ function draw(){
  else if(a?.id==='tv'&&a.index===0){pose=3;height=63;bottom=top+326;}
  else if(a?.id==='tv'||a?.id==='temperature'&&a.index===1||a?.id==='light'&&a.index===1){pose=4;}
  else if(['sleep','recover','result'].includes(state.mode)){pose=5;height=38;bottom=top+297;}
- sprite(pose,px,bottom,flip,height);
+ if(a?.id==='meal')drawMeal(px,bottom,t);else sprite(pose,px,bottom,flip,height);
  if(a?.id==='phone'&&a.index===0){ctx.fillStyle='#b9dfff25';ctx.fillRect(px-23,bottom-68,49,54);ctx.fillStyle='#e0eeff';ctx.font='10px monospace';ctx.fillText('スクロール',px-24,bottom-86);ctx.fillStyle='#d2edff';ctx.fillRect(px+11,bottom-42,7,9);ctx.fillStyle='#6a98c9';ctx.fillRect(px+12,bottom-40+(Math.floor(state.anim*3)%3),5,2);}
  if(a?.id==='temperature'){ctx.font='12px "DotGothic16",sans-serif';ctx.fillStyle='#fff0d5';ctx.textAlign='center';ctx.fillText(a.index===1?'快適に調整':'そのまま',px,bottom-95);ctx.textAlign='left';}
  if(state.dim>.01){ctx.fillStyle=`rgba(12,13,44,${state.dim})`;ctx.fillRect(0,0,W,H);}
@@ -129,7 +257,7 @@ function loop(t){const dt=Math.min((t-last)/1000||0,.04);last=t;Sound.tick(state
 function snapshot(){return {mode:state.mode,step:state.step,hp:state.hp,answers:state.answers,paused:state.paused,done:state.done,ready,minutes:state.minutes,dim:state.dim,activeAction:state.activeAction,playerX:state.playerX,playerY:state.playerY,camera:state.camera,moving:state.moving,soundEnabled:Sound.enabled};}
 $('restart').onclick=reset;
 $('sound').onclick=()=>Sound.toggle();Sound.label();
-$('info').onclick=()=>openDialog(`<div class="dialog-body"><h2 id="dialog-title">あそびかた</h2><p>部屋の５つの場面で、いつもの自分に近い答えを選んでください。選択に合わせて主人公が動きます。</p><p>睡眠を大切にする選択で20 HP回復。それ以外の選択は0 HPで、加点されません。合計は最大100 HPです。答えている間はHPを隠し、５問のあとにまとめて発表します。見直せる習慣には、それぞれのアドバイスが届きます。</p><p>HPはゲーム内のスコアで、実際の睡眠の質や回復量ではありません。同じ配点でも、各習慣の影響が同じという意味ではありません。</p><button id="close-info">ゲームに戻る</button><small>BGMと効果音は、ON／OFFボタンで切り替えられます。<br>本作は非公式コンセプト。質問・助言は公開インタビューをもとにした改編です。柳沢氏ご本人・所属機関の監修や推薦ではありません。<br><a href="${HOTEL}" target="_blank" rel="noopener">参考：HOTEL REVIEW 753</a><br><a href="${NEUTRAL}" target="_blank" rel="noopener">参考：NEUTRALWORKS.</a><br><a href="https://wpi-iiis.tsukuba.ac.jp/japanese/research/member/detail/masashiyanagisawa/" target="_blank" rel="noopener">写真出典：筑波大学 IIIS</a><br><a href="https://airweave.jp/labo/sleep_diagnosis/light.shtml" target="_blank" rel="noopener">着想元：エアウィーヴ睡眠診断</a></small></div>`);
+$('info').onclick=()=>openDialog(`<div class="dialog-body"><h2 id="dialog-title">あそびかた</h2><p>部屋の５つの場面で、いつもの自分に近い答えを選んでください。選択に合わせて主人公が動きます。</p><p>睡眠を大切にする選択で20 HP回復。それ以外の選択は0 HPで、加点されません。合計は最大100 HPです。答えている間はHPを隠し、５問のあとにまとめて発表します。見直せる習慣には、それぞれのアドバイスが届きます。</p><p>HPはゲーム内のスコアで、実際の睡眠の質や回復量ではありません。同じ配点でも、各習慣の影響が同じという意味ではありません。</p><button id="close-info">ゲームに戻る</button><small>BGMと効果音は、ON／OFFボタンで切り替えられます。<br>本作は非公式コンセプト。質問・助言は公開インタビューをもとにした改編です。柳沢氏ご本人・所属機関の監修や推薦ではありません。<br><a href="https://www.pokemonsleep.net/science/aticles01/#article02" target="_blank" rel="noopener">参考：Pokémon Sleep 睡眠の研究</a><br><a href="${HOTEL}" target="_blank" rel="noopener">参考：HOTEL REVIEW 753</a><br><a href="${NEUTRAL}" target="_blank" rel="noopener">参考：NEUTRALWORKS.</a><br><a href="https://wpi-iiis.tsukuba.ac.jp/japanese/research/member/detail/masashiyanagisawa/" target="_blank" rel="noopener">写真出典：筑波大学 IIIS</a><br><a href="https://airweave.jp/labo/sleep_diagnosis/light.shtml" target="_blank" rel="noopener">着想元：エアウィーヴ睡眠診断</a></small></div>`);
 $('dialog-content').addEventListener('click',e=>{if(e.target.id==='close-info')closeDialog();});
 $('overlay').addEventListener('cancel',e=>{e.preventDefault();closeDialog();});
 function assetsReady(){if([rooms,hero,actions].every(im=>im.complete&&im.naturalWidth)){ready=true;$('loading').style.display='none';}}

@@ -7,7 +7,7 @@ vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require('path').join(_
 const run=s=>vm.runInContext(s,sandbox);run('ready=true');
 function tick(){run('update(.04)');assert.equal(run('state.hp'),run('state.answers.reduce((n,a)=>n+a.points,0)'),'Animation must never add points');assert.ok(run('state.playerX>=40&&state.playerX<=610'),'Character stays inside room');assert.ok(run('state.playerX-state.camera>25&&state.playerX-state.camera<335'),'Character stays away from screen edges');assert.ok(run('state.camera>=0&&state.camera<=360'));}
 function until(mode){for(let i=0;i<2000;i++){if(run('state.mode')===mode)return;tick();}throw Error('Did not reach '+mode);}
-assert.deepEqual(Array.from(run('questions.map(q=>q.id)')),['coffee','tv','phone','light','temperature']);
+assert.deepEqual(Array.from(run('questions.map(q=>q.id)')),['meal','coffee','light','phone','temperature']);
 assert.ok(run('questions.every((q,i)=>i===0||q.x>questions[i-1].x)'),'Questions follow a left-to-right route');
 for(let mask=0;mask<32;mask++){
  run('reset()');let count=0;
@@ -25,8 +25,8 @@ for(let mask=0;mask<32;mask++){
  assert.equal(run('state.mode'),'result');assert.equal(run('state.hp'),count*20);assert.equal(els.hp.textContent,count*20);
  assert.deepEqual(audioEvents.filter(e=>e[0]==='voice').map(e=>e[1]),[],'No narration anywhere in the game');
  assert.equal(audioEvents.filter(e=>e[0]==='answer').length,count,'Recovery chime only for revealed 20-point milestones');
- const html=els['dialog-content'].innerHTML;
- assert.equal((html.match(/<h3>/g)||[]).length,5-count,'Every and only flagged advice shown');
+ const html=els['dialog-content'].innerHTML;assert.ok(html.includes('睡眠は原則として、'));assert.ok(html.includes('pokemonsleep.net'));
+ assert.equal((html.match(/<h3>/g)||[]).length,6-count,'Every and only flagged advice shown');
  assert.equal(html.includes('よい睡眠習慣を選べましたね。'),count===5);
  assert.ok(!html.includes('あなたの回答：'),'Advice never repeats answers');
  for(let i=0;i<5;i++)assert.equal(html.includes('<h3>'+run(`questions[${i}].tipTitle`)+'</h3>'),!((mask>>i)&1));
