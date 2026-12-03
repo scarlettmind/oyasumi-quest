@@ -4,7 +4,7 @@
 const Sound=(()=>{
  let context,master,music,enabled=true,unlocked=false,nextBeat=0,beat=0;
  const melody=[72,76,79,76,74,77,81,77,72,76,79,83,81,79,76,null];
- function label(){const b=document.getElementById('sound');const playing=enabled&&unlocked&&context?.state==='running';b.textContent=playing?'音あり':'音ON';b.setAttribute('aria-pressed',String(!!playing));b.setAttribute('aria-label',playing?'音声をオフにする':'音声をオンにする');}
+ function label(){const b=document.getElementById('sound');const playing=enabled&&unlocked&&context?.state==='running';b.textContent=playing?'ON':'OFF';b.setAttribute('aria-pressed',String(!!playing));b.setAttribute('aria-label',playing?'音声をオフにする':'音声をオンにする');}
  function tone(freq,start,length,volume=.1,type='triangle',bus=master,endFreq){
   if(!context||!enabled)return;
   const osc=context.createOscillator(),gain=context.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,start);if(endFreq)osc.frequency.exponentialRampToValueAtTime(endFreq,start+length);

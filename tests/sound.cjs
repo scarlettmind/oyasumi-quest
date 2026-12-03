@@ -7,7 +7,7 @@ const button={setAttribute(){}};
 const s={window:{AudioContext:Context},Audio:Voice,document:{getElementById:()=>button,addEventListener:(name,fn)=>events[name]=fn,hidden:false}};
 vm.createContext(s);vm.runInContext(fs.readFileSync(path.join(__dirname,'../sound.js'),'utf8'),s);
 const run=x=>vm.runInContext(x,s);
-run('Sound.label()');assert.equal(button.textContent,'音ON');run('Sound.toggle()');assert.equal(run('Sound.enabled'),true,'First sound-button tap enables audio');assert.equal(button.textContent,'音あり');
+run('Sound.label()');assert.equal(button.textContent,'OFF');run('Sound.toggle()');assert.equal(run('Sound.enabled'),true,'First sound-button tap enables audio');assert.equal(button.textContent,'ON');
 run('Sound.answer(false)');assert.deepEqual(frequencies,[280],'Wrong answer has only a soft descending cue');assert.deepEqual(voices,[]);
 frequencies.length=0;run('Sound.answer(true)');assert.deepEqual(frequencies,[523.25,659.25,783.99],'Correct answer has recovery chime');
 run('Sound.toggle()');assert.equal(run('Sound.enabled'),false);assert.equal(gains[0].gain.value,0);const total=frequencies.length;run('Sound.answer(true)');assert.equal(frequencies.length,total);
