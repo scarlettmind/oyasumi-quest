@@ -228,11 +228,24 @@ function drawMeal(x,bottom,t){
  ctx.save();ctx.beginPath();ctx.rect(x-35,bottom-39,70,40);ctx.clip();sprite('stand',x,bottom);ctx.restore();
  ctx.save();ctx.translate(x+2,bottom-40);ctx.rotate(-.65*lift);
  ctx.drawImage(actions,351,196,265,221,-29,-39,47,39);ctx.restore();
- const bx=x+26-8*lift,by=bottom-38-34*lift+pulse*lift;
+ const bx=x+26-10*lift,by=bottom-34-11*lift+pulse*lift;
  // Connected sleeves and hands follow the raised bowl.
  ctx.strokeStyle='#6d354f';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x+1,bottom-31);ctx.lineTo(x+17,bottom-27-20*lift);ctx.lineTo(bx+3,by+9);ctx.stroke();
  ctx.strokeStyle='#ef9ab9';ctx.lineWidth=6;ctx.stroke();ctx.fillStyle='#ffd9bb';ctx.fillRect(bx-1,by+5,7,7);
- drawRiceBowl(bx,by,-.22*lift);
+ drawRiceBowl(bx,by,-.08*lift);
+ // The right hand carries a pair of chopsticks from the rice mound to the mouth.
+ const bite=eating?(reducedMotion?.65:(1-Math.cos(t*6))/2):0;
+ const tipX=bx-2-10*bite,tipY=by-17-3*bite;
+ const handX=tipX+29,handY=tipY+7;
+ ctx.strokeStyle='#6d354f';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(x+9,bottom-30);ctx.lineTo(x+35,bottom-24);ctx.lineTo(handX,handY);ctx.stroke();
+ ctx.strokeStyle='#ef9ab9';ctx.lineWidth=5;ctx.stroke();
+ ctx.strokeStyle='#70492f';ctx.lineWidth=3;
+ for(let i=0;i<2;i++){ctx.beginPath();ctx.moveTo(tipX,tipY+i*3);ctx.lineTo(handX+10,handY+i*4);ctx.stroke();}
+ ctx.strokeStyle='#e8be7e';ctx.lineWidth=1;
+ for(let i=0;i<2;i++){ctx.beginPath();ctx.moveTo(tipX,tipY+i*3);ctx.lineTo(handX+10,handY+i*4);ctx.stroke();}
+ ctx.fillStyle='#ffd9bb';ctx.fillRect(handX-3,handY-2,7,8);
+ if(eating){ctx.fillStyle='#fff';ctx.fillRect(tipX-2,tipY-2,5,4);}
+
  if(eating&&!reducedMotion)for(let i=0;i<18;i++){
   const age=((t-1.3)*.85+i/18)%1,rx=bx+(i%7-3)*15*age,ry=by-15-100*age+115*age*age;
   ctx.save();ctx.translate(Math.round(rx),Math.round(ry));ctx.rotate(age*6+i);ctx.fillStyle='#fff';ctx.fillRect(-1,-2,2,5);ctx.restore();
