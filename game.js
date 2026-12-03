@@ -213,44 +213,25 @@ function sprite(pose,x,bottom,flip=false,height=79){
  if(pose===5){ctx.beginPath();ctx.moveTo(60,0);ctx.lineTo(482,0);ctx.lineTo(482,247);ctx.lineTo(0,247);ctx.lineTo(0,75);ctx.lineTo(60,75);ctx.closePath();ctx.clip();}
  ctx.drawImage(image,...rect,0,0,rect[2],rect[3]);ctx.restore();
 }
-function drawRiceBowl(x,y,tilt=0){
- ctx.save();ctx.translate(x,y);ctx.rotate(tilt);
- // Small ceramic bowl with a tall, stepped mound of white rice.
- ctx.fillStyle='#d9dce7';ctx.fillRect(-13,-3,26,7);ctx.fillRect(-10,4,20,6);ctx.fillRect(-6,10,12,3);
- ctx.fillStyle='#fff';ctx.fillRect(-12,-8,24,5);ctx.fillRect(-9,-13,18,5);ctx.fillRect(-6,-18,12,5);ctx.fillRect(-3,-21,6,3);
- ctx.fillStyle='#e9e6de';ctx.fillRect(-8,-8,2,3);ctx.fillRect(2,-15,2,3);ctx.fillRect(6,-6,3,2);
- ctx.fillStyle='#8b9bb8';ctx.fillRect(-9,5,18,3);ctx.restore();
+function drawOnigiri(x,y){
+ // Stepped triangular white rice with a dark nori strip.
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));
+ ctx.fillStyle='#c7c4cc';ctx.beginPath();ctx.moveTo(0,-17);ctx.lineTo(15,5);ctx.lineTo(13,9);ctx.lineTo(-13,9);ctx.lineTo(-15,5);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.moveTo(0,-15);ctx.lineTo(13,5);ctx.lineTo(11,7);ctx.lineTo(-11,7);ctx.lineTo(-13,5);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#293d36';ctx.fillRect(-5,-1,10,9);ctx.fillStyle='#43604b';ctx.fillRect(-3,0,2,6);
+ ctx.fillStyle='#e2dfd5';ctx.fillRect(-6,-3,2,2);ctx.fillRect(3,-7,2,2);ctx.restore();
 }
 function drawMeal(x,bottom,t){
  const lift=clamp((t-.6)/.7,0,1)*clamp((5.6-t)/.7,0,1),eating=lift>.95;
- const pulse=reducedMotion?0:Math.sin(t*13)*1.2;
- // Feet and torso stay planted; only the head tilts upward at the neck.
- ctx.save();ctx.beginPath();ctx.rect(x-35,bottom-39,70,40);ctx.clip();sprite('stand',x,bottom);ctx.restore();
- ctx.save();ctx.translate(x+2,bottom-40);ctx.rotate(-.65*lift);
- ctx.drawImage(actions,351,196,265,221,-29,-39,47,39);ctx.restore();
- const bx=x+26-10*lift,by=bottom-34-11*lift+pulse*lift;
- // Connected sleeves and hands follow the raised bowl.
- ctx.strokeStyle='#6d354f';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x+1,bottom-31);ctx.lineTo(x+17,bottom-27-20*lift);ctx.lineTo(bx+3,by+9);ctx.stroke();
- ctx.strokeStyle='#ef9ab9';ctx.lineWidth=6;ctx.stroke();ctx.fillStyle='#ffd9bb';ctx.fillRect(bx-1,by+5,7,7);
- drawRiceBowl(bx,by,-.08*lift);
- // The right hand carries a pair of chopsticks from the rice mound to the mouth.
- const bite=eating?(reducedMotion?.65:(1-Math.cos(t*6))/2):0;
- const tipX=bx-2-10*bite,tipY=by-17-3*bite;
- const handX=tipX+29,handY=tipY+7;
- ctx.strokeStyle='#6d354f';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(x+9,bottom-30);ctx.lineTo(x+35,bottom-24);ctx.lineTo(handX,handY);ctx.stroke();
+ const chew=eating&&!reducedMotion?Math.sin(t*10):0;
+ // Keep the original head and body intact. Bring food to the mouth, not overhead.
+ sprite('stand',x,bottom);
+ const fx=x+20-4*lift,fy=bottom-31-15*lift+chew*.7;
+ ctx.strokeStyle='#6d354f';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(x-6,bottom-30);ctx.lineTo(x+2,bottom-24);ctx.lineTo(fx-9,fy+5);ctx.moveTo(x+10,bottom-31);ctx.lineTo(x+29,bottom-26);ctx.lineTo(fx+10,fy+5);ctx.stroke();
  ctx.strokeStyle='#ef9ab9';ctx.lineWidth=5;ctx.stroke();
- ctx.strokeStyle='#70492f';ctx.lineWidth=3;
- for(let i=0;i<2;i++){ctx.beginPath();ctx.moveTo(tipX,tipY+i*3);ctx.lineTo(handX+10,handY+i*4);ctx.stroke();}
- ctx.strokeStyle='#e8be7e';ctx.lineWidth=1;
- for(let i=0;i<2;i++){ctx.beginPath();ctx.moveTo(tipX,tipY+i*3);ctx.lineTo(handX+10,handY+i*4);ctx.stroke();}
- ctx.fillStyle='#ffd9bb';ctx.fillRect(handX-3,handY-2,7,8);
- if(eating){ctx.fillStyle='#fff';ctx.fillRect(tipX-2,tipY-2,5,4);}
-
- if(eating&&!reducedMotion)for(let i=0;i<18;i++){
-  const age=((t-1.3)*.85+i/18)%1,rx=bx+(i%7-3)*15*age,ry=by-15-100*age+115*age*age;
-  ctx.save();ctx.translate(Math.round(rx),Math.round(ry));ctx.rotate(age*6+i);ctx.fillStyle='#fff';ctx.fillRect(-1,-2,2,5);ctx.restore();
- }
- ctx.fillStyle='#ffe8b5';ctx.font='bold 15px "DotGothic16",sans-serif';ctx.textAlign='center';ctx.fillText(eating?'もぐもぐ！':'いただきます！',x,bottom-150);ctx.textAlign='left';
+ drawOnigiri(fx,fy);
+ ctx.fillStyle='#ffd9bb';ctx.fillRect(fx-14,fy+2,6,6);ctx.fillRect(fx+9,fy+2,6,6);
+ ctx.fillStyle='#ffe8b5';ctx.font='bold 15px "DotGothic16",sans-serif';ctx.textAlign='center';ctx.fillText(eating?'もぐもぐ！':'いただきます！',x,bottom-105);ctx.textAlign='left';
 }
 function draw(){
  ctx.clearRect(0,0,W,H);ctx.fillStyle='#302946';ctx.fillRect(0,0,W,H);if(!ready)return;

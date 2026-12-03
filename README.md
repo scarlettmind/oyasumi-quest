@@ -2,7 +2,7 @@
 
 A mobile Japanese pixel-art sleep-habit game. Follow a pink-pajama protagonist through five bedroom scenes, answer questions, and receive an end-of-game recap.
 
-The revised five-question route is dinner timing, drinks, lighting, bedtime phone/gaming, and bedroom temperature, matching the 澤野修正版 worksheet. The character follows a left-to-right aisle before climbing into bed. Dinner adds a raised rice bowl, exaggerated backward lean and flying rice; other choices animate sipping, phone use, dimming lights and adjusting the room. The bed carries an airweave wordmark. Clock timings are illustrative, not clinical estimates.
+The revised five-question route is dinner timing, drinks, lighting, bedtime phone/gaming, and bedroom temperature, matching the 澤野修正版 worksheet. The character follows a left-to-right aisle before climbing into bed. Dinner adds a triangular onigiri held in both hands and lifted to the mouth; other choices animate sipping, phone use, dimming lights and adjusting the room. The bed carries an airweave wordmark. Clock timings are illustrative, not clinical estimates.
 
 Each supportive choice contributes 20 recovery HP; every other choice contributes 0. During all five questions, the HP gauge stays hidden with a question mark, with no per-answer score or correctness sound. After entering bed, the gauge and counter animate from 0 to the final total, with a chime at each 20-point milestone. The result lists every applicable suggestion, with congratulations for 100 HP. Scores remain in memory and are not sent to a server.
 
