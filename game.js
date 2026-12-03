@@ -155,7 +155,7 @@ function answer(index){
  if(q.id==='light')state.dimTarget=index===1?.58:0;if(q.id==='temperature')state.temperatureSet=index===1;if(q.id==='tv')state.tvOn=index===0;
  $('caption').textContent=a.action;$('honesty').textContent='回復HPは、５問のあとに発表。';document.querySelectorAll('[data-answer]').forEach(b=>{b.disabled=true;b.classList.toggle('selected',Number(b.dataset.answer)===index);});hud();return snapshot();
 }
-function actionDuration(){if(state.activeAction?.id==='meal')return 5.4;return state.activeAction?.id==='tv'&&state.activeAction.index===0?4.8:state.activeAction?.id==='phone'&&state.activeAction.index===0?4:2.8;}
+function actionDuration(){if(state.activeAction?.id==='meal')return 6.3;return state.activeAction?.id==='tv'&&state.activeAction.index===0?4.8:state.activeAction?.id==='phone'&&state.activeAction.index===0?4:2.8;}
 function next(){
  state.minutes=Math.round(state.minutes)+5;state.step++;state.activeAction=null;state.timer=0;$('effect').textContent='';$('time-passed').textContent='';state.moving=true;
  if(state.step>=questions.length){state.mode='finishwalk';state.targetX=535;state.tvOn=false;$('choices').innerHTML='<div class="waiting">ベッドへ…</div>';$('caption').textContent='そろそろ、おやすみなさい。';}
@@ -213,30 +213,38 @@ function sprite(pose,x,bottom,flip=false,height=79){
  if(pose===5){ctx.beginPath();ctx.moveTo(60,0);ctx.lineTo(482,0);ctx.lineTo(482,247);ctx.lineTo(0,247);ctx.lineTo(0,75);ctx.lineTo(60,75);ctx.closePath();ctx.clip();}
  ctx.drawImage(image,...rect,0,0,rect[2],rect[3]);ctx.restore();
 }
+function drawRiceBowl(x,y,tilt=0){
+ ctx.save();ctx.translate(x,y);ctx.rotate(tilt);
+ // Small ceramic bowl with a tall, stepped mound of white rice.
+ ctx.fillStyle='#d9dce7';ctx.fillRect(-13,-3,26,7);ctx.fillRect(-10,4,20,6);ctx.fillRect(-6,10,12,3);
+ ctx.fillStyle='#fff';ctx.fillRect(-12,-8,24,5);ctx.fillRect(-9,-13,18,5);ctx.fillRect(-6,-18,12,5);ctx.fillRect(-3,-21,6,3);
+ ctx.fillStyle='#e9e6de';ctx.fillRect(-8,-8,2,3);ctx.fillRect(2,-15,2,3);ctx.fillRect(6,-6,3,2);
+ ctx.fillStyle='#8b9bb8';ctx.fillRect(-9,5,18,3);ctx.restore();
+}
 function drawMeal(x,bottom,t){
- const eating=t>.65&&t<4.5, pulse=reducedMotion?0:Math.sin(t*15);
- // Lean the pink-pajama character backward and lift the bowl toward the ceiling.
- ctx.save();ctx.translate(x,bottom);ctx.rotate(eating?-.48+ pulse*.035:0);sprite(1,0,0,false,79);ctx.restore();
- const bx=x+(eating?-9:23),by=bottom-(eating?88:48);
- ctx.fillStyle='#35233c';ctx.fillRect(bx-20,by-3,40,8);ctx.fillRect(bx-16,by+5,32,12);ctx.fillRect(bx-10,by+17,20,5);
- ctx.fillStyle='#f8dfcf';ctx.fillRect(bx-17,by,34,7);ctx.fillStyle='#dc91aa';ctx.fillRect(bx-14,by+7,28,8);ctx.fillStyle='#fff3dc';ctx.fillRect(bx-12,by-5,24,6);ctx.fillRect(bx-7,by-9,14,5);
- ctx.fillStyle='#ffd0ad';ctx.fillRect(bx+15,by+5,7,9);
- ctx.fillStyle='#c99862';ctx.fillRect(bx+9,by-20,3,25);ctx.fillRect(bx+15,by-23,3,26);
- if(eating&&!reducedMotion){
-  for(let i=0;i<24;i++){
-   const age=((t-.65)*1.35+i/24)%1,velocity=(i%7-3)*19;
-   const rx=bx+velocity*age,ry=by-7-115*age+125*age*age;
-   ctx.save();ctx.translate(Math.round(rx),Math.round(ry));ctx.rotate(age*7+i);ctx.fillStyle=i%3?'#fff5df':'#ead9b8';ctx.fillRect(-2,-3,3,6);ctx.restore();
-  }
+ const lift=clamp((t-.6)/.7,0,1)*clamp((5.6-t)/.7,0,1),eating=lift>.95;
+ const pulse=reducedMotion?0:Math.sin(t*13)*1.2;
+ // Feet and torso stay planted; only the head tilts upward at the neck.
+ ctx.save();ctx.beginPath();ctx.rect(x-35,bottom-39,70,40);ctx.clip();sprite('stand',x,bottom);ctx.restore();
+ ctx.save();ctx.translate(x+2,bottom-40);ctx.rotate(-.65*lift);
+ ctx.drawImage(actions,351,196,265,221,-29,-39,47,39);ctx.restore();
+ const bx=x+26-8*lift,by=bottom-38-34*lift+pulse*lift;
+ // Connected sleeves and hands follow the raised bowl.
+ ctx.strokeStyle='#6d354f';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x+1,bottom-31);ctx.lineTo(x+17,bottom-27-20*lift);ctx.lineTo(bx+3,by+9);ctx.stroke();
+ ctx.strokeStyle='#ef9ab9';ctx.lineWidth=6;ctx.stroke();ctx.fillStyle='#ffd9bb';ctx.fillRect(bx-1,by+5,7,7);
+ drawRiceBowl(bx,by,-.22*lift);
+ if(eating&&!reducedMotion)for(let i=0;i<18;i++){
+  const age=((t-1.3)*.85+i/18)%1,rx=bx+(i%7-3)*15*age,ry=by-15-100*age+115*age*age;
+  ctx.save();ctx.translate(Math.round(rx),Math.round(ry));ctx.rotate(age*6+i);ctx.fillStyle='#fff';ctx.fillRect(-1,-2,2,5);ctx.restore();
  }
- ctx.fillStyle='#ffe8b5';ctx.font='bold 15px "DotGothic16",sans-serif';ctx.textAlign='center';ctx.fillText(eating?'もぐもぐ！':'いただきます！',x,bottom-132);ctx.textAlign='left';
+ ctx.fillStyle='#ffe8b5';ctx.font='bold 15px "DotGothic16",sans-serif';ctx.textAlign='center';ctx.fillText(eating?'もぐもぐ！':'いただきます！',x,bottom-150);ctx.textAlign='left';
 }
 function draw(){
  ctx.clearRect(0,0,W,H);ctx.fillStyle='#302946';ctx.fillRect(0,0,W,H);if(!ready)return;
  const top=H-400,floor=top+state.playerY,cam=state.camera,px=state.playerX-cam;ctx.drawImage(rooms,0,0,rooms.naturalWidth,rooms.naturalHeight*.88,-cam,top,720,422);
  const a=state.activeAction,t=state.timer;
  // A stitched name label on the bed foot, moving with the room camera.
- ctx.fillStyle='#f3ecdf';ctx.fillRect(501-cam,top+309,99,21);ctx.fillStyle='#303b53';ctx.font='italic bold 16px Georgia,serif';ctx.textAlign='center';ctx.fillText('airweave',550-cam,top+325);ctx.textAlign='left';
+ ctx.fillStyle='#f3ecdf';ctx.fillRect(529-cam,top+300,66,14);ctx.fillStyle='#303b53';ctx.font='italic bold 12px Georgia,serif';ctx.textAlign='center';ctx.fillText('airweave',562-cam,top+311);ctx.textAlign='left';
  if(state.step===0){ctx.fillStyle='#39293d';ctx.fillRect(70-cam,top+322,97,8);ctx.fillRect(78-cam,top+330,8,43);ctx.fillRect(151-cam,top+330,8,43);ctx.fillStyle='#b07d66';ctx.fillRect(70-cam,top+318,97,6);ctx.fillStyle='#f7ebd3';ctx.fillRect(86-cam,top+309,24,9);ctx.fillStyle='#e8a2b6';ctx.fillRect(89-cam,top+314,18,6);ctx.fillStyle='#f5edcf';ctx.fillRect(126-cam,top+311,27,5);ctx.fillStyle='#b4784e';ctx.fillRect(131-cam,top+308,17,5);}
 
  if(state.tvOn){ctx.fillStyle='#abc5ec';ctx.fillRect(390-cam,top+269,32,21);ctx.fillStyle='#657eaf';ctx.fillRect(390-cam,top+279+Math.sin(state.anim*2)*3,32,7);ctx.fillStyle='rgba(158,186,244,.10)';ctx.fillRect(240-cam,top+265,185,62);}
