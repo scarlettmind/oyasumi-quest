@@ -225,9 +225,14 @@ function drawMeal(x,bottom,t){
  const lift=clamp((t-.5)/.8,0,1),swallow=clamp((t-2.2)/.55,0,1),lower=clamp((t-3)/.6,0,1);
  const mouthX=x+14,mouthY=bottom-47;
  sprite('stand',x,bottom);
- const fx=x+33-2*lift,fy=bottom-27-14*lift+18*lower;
- ctx.strokeStyle='#6d354f';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(x-6,bottom-30);ctx.lineTo(x+2,bottom-24);ctx.lineTo(fx-9,fy+5);ctx.moveTo(x+10,bottom-31);ctx.lineTo(x+29,bottom-26);ctx.lineTo(fx+10,fy+5);ctx.stroke();
- ctx.strokeStyle='#ef9ab9';ctx.lineWidth=5;ctx.stroke();
+ const fx=x+18,fy=bottom-32-10*lift;
+ const leftX=(fx-7)*(1-lower)+(x-12)*lower,leftY=(fy+4)*(1-lower)+(bottom-23)*lower;
+ const rightX=(fx+6)*(1-lower)+(x+13)*lower,rightY=(fy+4)*(1-lower)+(bottom-23)*lower;
+ // Compact bent elbows; hands return to the original resting pose after eating.
+ if(lower<1){
+  ctx.strokeStyle='#6d354f';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x-6,bottom-32);ctx.lineTo(x-3,bottom-25);ctx.lineTo(leftX,leftY);ctx.moveTo(x+9,bottom-32);ctx.lineTo(x+16,bottom-26);ctx.lineTo(rightX,rightY);ctx.stroke();
+  ctx.strokeStyle='#ef9ab9';ctx.lineWidth=4;ctx.stroke();
+ }
  // Open wide before the single bite; close only after the rice ball disappears.
  if(t>1.35&&t<2.9){
   ctx.fillStyle='#673347';ctx.fillRect(mouthX-7,mouthY-6,15,13);ctx.fillRect(mouthX-5,mouthY-8,11,17);
@@ -239,9 +244,9 @@ function drawMeal(x,bottom,t){
  }
  if(swallow<1){
   const foodX=fx+(mouthX-fx)*swallow,foodY=fy+(mouthY-fy)*swallow;
-  ctx.save();ctx.translate(foodX,foodY);ctx.scale(1-swallow,1-swallow);drawOnigiri(0,0);ctx.restore();
+  ctx.save();ctx.translate(foodX,foodY);ctx.scale(.62*(1-swallow),.62*(1-swallow));drawOnigiri(0,0);ctx.restore();
  }
- ctx.fillStyle='#ffd9bb';ctx.fillRect(fx-14,fy+2,6,6);ctx.fillRect(fx+9,fy+2,6,6);
+ if(lower<1){ctx.fillStyle='#ffd9bb';ctx.fillRect(leftX-2,leftY-2,5,5);ctx.fillRect(rightX-2,rightY-2,5,5);}
  ctx.fillStyle='#ffe8b5';ctx.font='bold 15px "DotGothic16",sans-serif';ctx.textAlign='center';ctx.fillText(t<1.35?'いただきます！':t<2.9?'ぱくっ！':'もぐもぐ！',x,bottom-105);ctx.textAlign='left';
 }
 function draw(){
