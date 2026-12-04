@@ -243,7 +243,7 @@ function drawMeal(x,bottom,t){
  }else{
   sprite('stand',x,bottom);drawChewingMouth(x,bottom);
  }
- ctx.fillStyle='#ffe8b5';ctx.font='bold 15px "DotGothic16",sans-serif';ctx.textAlign='center';ctx.fillText(t<1.35?'いただきます！':t<2.9?'ぱくっ！':'もぐもぐ！',x,bottom-105);ctx.textAlign='left';
+ ctx.fillStyle='#ffe8b5';ctx.font='bold 15px "DotGothic16",sans-serif';ctx.textAlign='center';ctx.fillText(t<1.35?'いただきます！':t<2.9?'ぱくっ！':'',x,bottom-105);ctx.textAlign='left';
 }
 function draw(){
  ctx.clearRect(0,0,W,H);ctx.fillStyle='#302946';ctx.fillRect(0,0,W,H);if(!ready)return;
