@@ -155,7 +155,7 @@ function answer(index){
  if(q.id==='light')state.dimTarget=index===1?.58:0;if(q.id==='temperature')state.temperatureSet=index===1;if(q.id==='tv')state.tvOn=index===0;
  $('caption').textContent=a.action;$('honesty').textContent='回復HPは、５問のあとに発表。';document.querySelectorAll('[data-answer]').forEach(b=>{b.disabled=true;b.classList.toggle('selected',Number(b.dataset.answer)===index);});hud();return snapshot();
 }
-function actionDuration(){if(state.activeAction?.id==='meal')return 6.3;return state.activeAction?.id==='tv'&&state.activeAction.index===0?4.8:state.activeAction?.id==='phone'&&state.activeAction.index===0?4:2.8;}
+function actionDuration(){if(state.activeAction?.id==='meal')return 3.35;return state.activeAction?.id==='tv'&&state.activeAction.index===0?4.8:state.activeAction?.id==='phone'&&state.activeAction.index===0?4:2.8;}
 function next(){
  state.minutes=Math.round(state.minutes)+5;state.step++;state.activeAction=null;state.timer=0;$('effect').textContent='';$('time-passed').textContent='';state.moving=true;
  if(state.step>=questions.length){state.mode='finishwalk';state.targetX=535;state.tvOn=false;$('choices').innerHTML='<div class="waiting">ベッドへ…</div>';$('caption').textContent='そろそろ、おやすみなさい。';}
@@ -221,6 +221,11 @@ function drawOnigiri(x,y){
  ctx.fillStyle='#293d36';ctx.fillRect(-5,-1,10,9);ctx.fillStyle='#43604b';ctx.fillRect(-3,0,2,6);
  ctx.fillStyle='#e2dfd5';ctx.fillRect(-6,-3,2,2);ctx.fillRect(3,-7,2,2);ctx.restore();
 }
+function drawChewingMouth(x,bottom){
+ const phase=reducedMotion?0:Math.floor(state.anim*9)%3;
+ ctx.fillStyle='#ffd9bb';ctx.fillRect(x+8,bottom-48,7,7);
+ ctx.fillStyle='#713b46';ctx.fillRect(x+10,bottom-45,phase===1?4:3,phase===1?3:1);
+}
 function drawMeal(x,bottom,t){
  const raised=t>.65&&t<2.9,swallow=clamp((t-2.2)/.55,0,1);
  const mouthX=x+10,mouthY=bottom-44;
@@ -236,7 +241,7 @@ function drawMeal(x,bottom,t){
    ctx.save();ctx.translate(fx+(mouthX-fx)*swallow,fy+(mouthY-fy)*swallow);ctx.scale(.62*(1-swallow),.62*(1-swallow));drawOnigiri(0,0);ctx.restore();
   }
  }else{
-  sprite('stand',x,bottom);
+  sprite('stand',x,bottom);drawChewingMouth(x,bottom);
  }
  ctx.fillStyle='#ffe8b5';ctx.font='bold 15px "DotGothic16",sans-serif';ctx.textAlign='center';ctx.fillText(t<1.35?'いただきます！':t<2.9?'ぱくっ！':'もぐもぐ！',x,bottom-105);ctx.textAlign='left';
 }
@@ -257,6 +262,7 @@ function draw(){
  else if(a?.id==='tv'||a?.id==='temperature'&&a.index===1||a?.id==='light'&&a.index===1){pose=4;}
  else if(['sleep','recover','result'].includes(state.mode)){pose=5;height=38;bottom=top+297;}
  if(a?.id==='meal')drawMeal(px,bottom,t);else sprite(pose,px,bottom,flip,height);
+ if(state.mode==='walk'&&state.step===1)drawChewingMouth(px,bottom);
  if(a?.id==='phone'&&a.index===0){ctx.fillStyle='#b9dfff25';ctx.fillRect(px-23,bottom-68,49,54);ctx.fillStyle='#e0eeff';ctx.font='10px monospace';ctx.fillText('スクロール',px-24,bottom-86);ctx.fillStyle='#d2edff';ctx.fillRect(px+11,bottom-42,7,9);ctx.fillStyle='#6a98c9';ctx.fillRect(px+12,bottom-40+(Math.floor(state.anim*3)%3),5,2);}
  if(a?.id==='temperature'){ctx.font='12px "DotGothic16",sans-serif';ctx.fillStyle='#fff0d5';ctx.textAlign='center';ctx.fillText(a.index===1?'快適に調整':'そのまま',px,bottom-95);ctx.textAlign='left';}
  if(state.dim>.01){ctx.fillStyle=`rgba(12,13,44,${state.dim})`;ctx.fillRect(0,0,W,H);}
