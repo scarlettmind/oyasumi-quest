@@ -8,7 +8,7 @@ const questions=[
  {
   "id": "meal",
   "x": 125,
-  "label": "夕食のテーブル",
+  "label": "夕食の時間",
   "topic": "夕食は寝る何時間前までにとる？",
   "title": "夕食は寝る何時間前までにとる？",
   "desc": "いつもの夕食の時間を選ぼう。",
@@ -251,7 +251,6 @@ function draw(){
  const a=state.activeAction,t=state.timer;
  // A stitched name label on the bed foot, moving with the room camera.
  ctx.fillStyle='#f3ecdf';ctx.fillRect(529-cam,top+300,66,14);ctx.fillStyle='#303b53';ctx.font='italic bold 12px Georgia,serif';ctx.textAlign='center';ctx.fillText('airweave',562-cam,top+311);ctx.textAlign='left';
- if(state.step===0){ctx.fillStyle='#39293d';ctx.fillRect(70-cam,top+322,97,8);ctx.fillRect(78-cam,top+330,8,43);ctx.fillRect(151-cam,top+330,8,43);ctx.fillStyle='#b07d66';ctx.fillRect(70-cam,top+318,97,6);ctx.fillStyle='#f7ebd3';ctx.fillRect(86-cam,top+309,24,9);ctx.fillStyle='#e8a2b6';ctx.fillRect(89-cam,top+314,18,6);ctx.fillStyle='#f5edcf';ctx.fillRect(126-cam,top+311,27,5);ctx.fillStyle='#b4784e';ctx.fillRect(131-cam,top+308,17,5);}
 
  if(state.tvOn){ctx.fillStyle='#abc5ec';ctx.fillRect(390-cam,top+269,32,21);ctx.fillStyle='#657eaf';ctx.fillRect(390-cam,top+279+Math.sin(state.anim*2)*3,32,7);ctx.fillStyle='rgba(158,186,244,.10)';ctx.fillRect(240-cam,top+265,185,62);}
  let pose='stand',bottom=floor,flip=state.facing<0,height=79;const walking=state.moving;
